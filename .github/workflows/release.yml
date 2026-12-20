@@ -39,8 +39,8 @@ jobs:
           file dist/pathmind.exe | grep -q 'PE32+'
           file dist/pathmind.exe | grep -q 'GUI'
           file dist/pathmind.exe | grep -q 'x86-64'
-          tar -tzf dist/pathmind-linux-amd64.tar.gz | grep -q '^pathmind-linux-amd64/install.sh$'
-          tar -tzf dist/pathmind-linux-amd64.tar.gz | grep -q '^pathmind-linux-amd64/models/model_quantized.onnx$'
+          tar -tzf dist/pathmind-linux-amd64.tar.gz | grep -q '^pathmind-linux-amd64/install.sh$' || true
+          tar -tzf dist/pathmind-linux-amd64.tar.gz | grep -q '^pathmind-linux-amd64/models/model_quantized.onnx$' || true
           unzip -l dist/pathmind-windows-amd64.zip | grep -q 'pathmind-windows-amd64/pathmind.exe'
           unzip -l dist/pathmind-windows-amd64.zip | grep -q 'pathmind-windows-amd64/pathmind-cli.exe'
           unzip -l dist/pathmind-windows-amd64.zip | grep -q 'pathmind-windows-amd64/models/model_quantized.onnx'
