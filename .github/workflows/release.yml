@@ -1,0 +1,58 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Run tests
+        run: go test ./...
+
+      # Everything is pure Go, so Linux and Windows (including the Wails desktop
+      # app) cross-compile from this single ubuntu runner with CGO_ENABLED=0.
+      - name: Build Linux and Windows release artifacts
+        run: make build-all VERSION="${GITHUB_REF_NAME}"
+
+      - name: Verify artifacts
+        run: |
+          set -euo pipefail
+          test "$(./dist/pathmind-linux-amd64 version)" = "pathmind ${GITHUB_REF_NAME}"
+          (cd dist && sha256sum -c SHA256SUMS)
+          file dist/pathmind-linux-amd64 | grep -q 'statically linked'
+          file dist/pathmind.exe | grep -q 'PE32+'
+          file dist/pathmind.exe | grep -q 'GUI'
+          file dist/pathmind.exe | grep -q 'x86-64'
+          tar -tzf dist/pathmind-linux-amd64.tar.gz | grep -q '^pathmind-linux-amd64/install.sh$'
+          tar -tzf dist/pathmind-linux-amd64.tar.gz | grep -q '^pathmind-linux-amd64/models/model_quantized.onnx$'
+          unzip -l dist/pathmind-windows-amd64.zip | grep -q 'pathmind-windows-amd64/pathmind.exe'
+          unzip -l dist/pathmind-windows-amd64.zip | grep -q 'pathmind-windows-amd64/pathmind-cli.exe'
+          unzip -l dist/pathmind-windows-amd64.zip | grep -q 'pathmind-windows-amd64/models/model_quantized.onnx'
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/pathmind-linux-amd64
+            dist/pathmind-linux-amd64.tar.gz
+            dist/pathmind.exe
+            dist/pathmind-windows-amd64.zip
+            dist/SHA256SUMS
+          fail_on_unmatched_files: true
+          generate_release_notes: true

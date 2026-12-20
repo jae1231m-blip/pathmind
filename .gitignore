@@ -1,0 +1,8 @@
+# Build outputs
+/bin/
+/dist/
+bin/
+dist/
+*.db
+*.db-shm
+*.db-wal

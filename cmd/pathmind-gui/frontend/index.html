@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pathmind</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="inputbar">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+      </svg>
+      <input id="q" type="text" placeholder="Search files&hellip;"
+             autocomplete="off" autocapitalize="off" spellcheck="false" dir="auto"
+             aria-label="Search files">
+      <kbd class="hint">Ctrl+Shift+P</kbd>
+    </div>
+    <ul class="results" id="results" role="listbox" aria-label="Search results"></ul>
+    <div class="footer">
+      <span id="status" role="status"></span>
+      <span class="brand">pathmind</span>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+/* pathmind desktop overlay — dark translucent Spotlight-style card.
+   Palette mirrors scripts/pathmind.rasi (matugen neutral-dark fallback). */
+:root {
+  --pm-bg: rgba(24, 24, 27, 0.86);
+  --pm-input-bg: rgba(40, 40, 45, 0.92);
+  --pm-fg: #e8e8ec;
+  --pm-fg-dim: #a6a6b0;
+  --pm-accent: #c2c6d6;
+  --pm-selected-bg: rgba(66, 71, 83, 0.95);
+  --pm-selected-fg: #eef0f6;
+  --pm-border: rgba(150, 150, 162, 0.28);
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  color: var(--pm-fg);
+  font-family: "Segoe UI", "Noto Sans Arabic", "Segoe UI Emoji", system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  user-select: none;
+  cursor: default;
+}
+
+.card {
+  position: absolute;
+  inset: 10px;
+  display: flex;
+  flex-direction: column;
+  background: var(--pm-bg);
+  border: 1px solid var(--pm-border);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  /* Visible by default; the pop-in is a pure enhancement so the card can never
+     get stuck invisible if the show hook is ever missed. */
+  opacity: 1;
+}
+
+.card.show { animation: pm-pop 170ms cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+
+@keyframes pm-pop {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---- input bar ---- */
+.inputbar {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 14px 14px 8px;
+  padding: 12px 15px;
+  background: var(--pm-input-bg);
+  border: 1px solid var(--pm-border);
+  border-radius: 12px;
+}
+
+.inputbar .icon {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  stroke: var(--pm-accent);
+}
+
+.inputbar input {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--pm-fg);
+  font: inherit;
+  font-size: 18px;
+  caret-color: var(--pm-accent);
+}
+
+.inputbar input::placeholder { color: var(--pm-fg-dim); }
+
+.inputbar .hint {
+  flex: 0 0 auto;
+  font-family: inherit;
+  font-size: 11px;
+  color: var(--pm-fg-dim);
+  border: 1px solid var(--pm-border);
+  border-radius: 6px;
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+
+/* ---- results ---- */
+.results {
+  list-style: none;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0 8px;
+  padding: 4px;
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.result .name {
+  font-size: 15px;
+  color: var(--pm-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.result .dir {
+  font-size: 12px;
+  color: var(--pm-fg-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.result.selected { background: var(--pm-selected-bg); }
+.result.selected .name { color: var(--pm-selected-fg); }
+.result.selected .dir { color: var(--pm-selected-fg); opacity: 0.82; }
+
+.empty {
+  padding: 22px 14px;
+  text-align: center;
+  color: var(--pm-fg-dim);
+  font-size: 14px;
+}
+
+/* ---- footer ---- */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 17px 12px;
+  font-size: 12px;
+  color: var(--pm-fg-dim);
+}
+
+.footer .brand { opacity: 0.65; letter-spacing: 0.02em; }
+
+/* ---- scrollbar ---- */
+.results::-webkit-scrollbar { width: 9px; }
+.results::-webkit-scrollbar-track { background: transparent; }
+.results::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 5px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.results::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.24); background-clip: content-box; }
